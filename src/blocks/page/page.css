@@ -1,0 +1,18 @@
+@import url('./__content/page__content.css');
+@import url('./__section/page__section.css');
+
+.page {
+  background: #000;
+}
+
+.page__message {
+  padding-top: 24px;
+  color: #fff;
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.4;
+}
+
+.page__message:empty,
+.profile[hidden] {
+  display: none;
+}

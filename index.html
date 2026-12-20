@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Mesto</title>
+    <link rel="icon" type="image/svg+xml" href="./src/images/logo.svg" />
+    <link rel="stylesheet" href="./src/pages/index.css" />
+  </head>
+  <body class="page">
+    <div class="page__content">
+      <header class="header page__section">
+        <img src="./src/images/logo.svg" alt="Mesto" class="logo header__logo" />
+      </header>
+      <main class="content">
+        <p class="page__message page__section" role="status"></p>
+        <section class="profile page__section">
+          <button class="profile__image" type="button" aria-label="Обновить аватар"></button>
+          <div class="profile__info">
+            <h1 class="profile__title">Жак-Ив Кусто</h1>
+            <button class="profile__edit-button" aria-label="Редактировать профиль" type="button"></button>
+            <p class="profile__description">Исследователь океана</p>
+          </div>
+          <button class="profile__add-button" aria-label="Новое место" type="button"></button>
+        </section>
+        <section class="places page__section">
+          <div class="places__actions">
+            <button type="button" class="places__action" id="export-cards">Экспорт JSON</button>
+            <button type="button" class="places__action" id="import-cards">Импорт JSON</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden />
+          </div>
+          <ul class="places__list"></ul>
+        </section>
+      </main>
+      <footer class="footer page__section">
+        <p class="footer__copyright">© 2025 Mesto Russia</p>
+      </footer>
+
+      <div class="popup popup_type_edit" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <div class="popup__content">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <h3 id="edit-title" class="popup__title">Редактировать профиль</h3>
+          <form class="popup__form" name="edit-profile" novalidate>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-name"
+                id="user-name"
+                class="popup__input popup__input_type_name"
+                placeholder="Имя"
+                aria-label="Имя"
+                required
+                aria-describedby="user-name-error"
+                minlength="2"
+                maxlength="40"
+                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span class="popup__error" id="user-name-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-description"
+                id="user-description"
+                class="popup__input popup__input_type_description"
+                placeholder="Занятие"
+                aria-label="Занятие"
+                required
+                aria-describedby="user-description-error"
+                minlength="2"
+                maxlength="200"
+              />
+              <span class="popup__error" id="user-description-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup popup_type_new-card" role="dialog" aria-modal="true" aria-labelledby="new-card-title">
+        <div class="popup__content">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <h3 id="new-card-title" class="popup__title">Новое место</h3>
+          <form class="popup__form" name="new-place" novalidate>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="place-name"
+                id="place-name"
+                class="popup__input popup__input_type_card-name"
+                placeholder="Название"
+                aria-label="Название"
+                required
+                aria-describedby="place-name-error"
+                minlength="2"
+                maxlength="30"
+                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span class="popup__error" id="place-name-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="url"
+                name="place-link"
+                id="place-link"
+                class="popup__input popup__input_type_url"
+                placeholder="Ссылка на картинку"
+                aria-label="Ссылка на картинку"
+                required
+                aria-describedby="place-link-error"
+                pattern="[hH][tT][tT][pP][sS]?://.+"
+                data-error-message="Введите ссылку, начинающуюся с http:// или https://"
+              />
+              <span class="popup__error" id="place-link-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="place-article"
+                id="place-article"
+                class="popup__input popup__input_type_article"
+                placeholder="Артикул (RU-1234)"
+                aria-label="Артикул карточки"
+                aria-describedby="place-article-error"
+                required
+                pattern="^[A-Z]{2}-\d{4}$"
+                data-error-message="Формат: RU-1234"
+              />
+              <span class="popup__error" id="place-article-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Создать
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div aria-label="Просмотр фотографии" class="popup popup_type_image" role="dialog" aria-modal="true">
+        <div class="popup__content popup__content_content_image">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <img alt="" class="popup__image" />
+          <p class="popup__caption"></p>
+        </div>
+      </div>
+
+      <div class="popup popup_type_remove-card" role="dialog" aria-modal="true" aria-labelledby="remove-card-title">
+        <div class="popup__content">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <h3 id="remove-card-title" class="popup__title">Вы уверены?</h3>
+          <form class="popup__form popup__form_confirm" name="remove-card" novalidate>
+            <button type="submit" class="button popup__button">Да</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup popup_type_edit-avatar" role="dialog" aria-modal="true" aria-labelledby="edit-avatar-title">
+        <div class="popup__content">
+          <button type="button" class="popup__close" aria-label="Закрыть"></button>
+          <h3 id="edit-avatar-title" class="popup__title">Обновить аватар</h3>
+          <form class="popup__form" name="edit-avatar" novalidate>
+            <label class="popup__label">
+              <input
+                type="url"
+                name="user-avatar"
+                id="user-avatar"
+                class="popup__input popup__input_type_avatar"
+                placeholder="Ссылка на изображение"
+                aria-label="Ссылка на изображение"
+                required
+                aria-describedby="user-avatar-error"
+                pattern="[hH][tT][tT][pP][sS]?://.+"
+                data-error-message="Введите ссылку, начинающуюся с http:// или https://"
+              />
+              <span class="popup__error" id="user-avatar-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="./src/scripts/index.js" defer type="module"></script>
+
+    <template id="card-template">
+      <li class="places__item card">
+        <img class="card__image" alt="" />
+        <div class="card__control">
+          <button type="button" class="card__control-button card__control-button_type_delete" aria-label="Удалить карточку"></button>
+        </div>
+        <div class="card__description">
+          <div class="card__details">
+            <h2 class="card__title"></h2>
+            <p class="card__article"></p>
+          </div>
+          <div class="card__likes">
+            <button type="button" class="card__like-button" aria-label="Нравится" aria-pressed="false"></button>
+            <p class="card__like-count"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+
+  </body>
+</html>
